@@ -1,0 +1,110 @@
+[gd_scene format=3 uid="uid://b6n15vgv0n1m8"]
+
+[ext_resource type="Texture2D" uid="uid://d00tj7uh6w2eh" path="res://assets/computer_happy.png" id="1_8xvgu"]
+[ext_resource type="Texture2D" uid="uid://bkcdylckmrns4" path="res://assets/computer_dead.png" id="1_msabg"]
+[ext_resource type="Script" uid="uid://b45o6gn60mcqa" path="res://src/randy/randy.gd" id="1_yqhg0"]
+[ext_resource type="Texture2D" uid="uid://ia5pyfm186rm" path="res://assets/computer_freezing.png" id="2_yqhg0"]
+[ext_resource type="Texture2D" uid="uid://ngba06r4b71f" path="res://assets/computer_overheating.png" id="4_qk5ud"]
+[ext_resource type="Texture2D" uid="uid://cvi8m1oewlp5h" path="res://assets/computer_update.png" id="5_2a2cp"]
+[ext_resource type="Texture2D" uid="uid://brxtawckiw5yy" path="res://assets/computer_virus.png" id="6_d5b1r"]
+[ext_resource type="Script" uid="uid://c4dgamr03f5t5" path="res://src/core/state_machine/state_machine.gd" id="8_t1tkf"]
+[ext_resource type="Script" uid="uid://ds7cj8bry7o0f" path="res://src/randy/states/happy.gd" id="9_61geh"]
+[ext_resource type="Script" uid="uid://dcqcn3kjj4vrg" path="res://src/randy/states/overheating.gd" id="10_87e5c"]
+[ext_resource type="Script" uid="uid://dw3yjxp33no23" path="res://src/randy/states/freezing.gd" id="11_61geh"]
+[ext_resource type="Script" uid="uid://col3bmjblywyi" path="res://src/randy/states/dead.gd" id="11_r1khi"]
+[ext_resource type="Script" uid="uid://cvcu31i1i00ps" path="res://src/randy/states/update.gd" id="12_r1khi"]
+[ext_resource type="Script" uid="uid://bbuqxxatqngsc" path="res://src/randy/states/virus.gd" id="13_jnuks"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_sn2t0"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_msabg")
+}],
+"loop": 0,
+"name": &"dead",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_yqhg0")
+}],
+"loop": 0,
+"name": &"freezing",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_8xvgu")
+}],
+"loop": 0,
+"name": &"happy",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_qk5ud")
+}],
+"loop": 0,
+"name": &"overheating",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_2a2cp")
+}],
+"loop": 0,
+"name": &"update",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("6_d5b1r")
+}],
+"loop": 0,
+"name": &"virus",
+"speed": 5.0
+}]
+
+[node name="Randy" type="Node2D" unique_id=1213893164]
+script = ExtResource("1_yqhg0")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=145632566]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_sn2t0")
+animation = &"overheating"
+frame_progress = 1.0
+
+[node name="HeatTimer" type="Timer" parent="." unique_id=1852550788]
+wait_time = 2.5
+
+[node name="RandomTimer" type="Timer" parent="." unique_id=5890433]
+wait_time = 2.5
+
+[node name="DeathTimer" type="Timer" parent="." unique_id=503600219]
+wait_time = 5.0
+one_shot = true
+
+[node name="StateMachine" type="Node" parent="." unique_id=196877547]
+script = ExtResource("8_t1tkf")
+metadata/_custom_type_script = "uid://c4dgamr03f5t5"
+
+[node name="HappyState" type="Node" parent="StateMachine" unique_id=1575709636]
+script = ExtResource("9_61geh")
+metadata/_custom_type_script = "uid://ds7cj8bry7o0f"
+
+[node name="OverheatingState" type="Node" parent="StateMachine" unique_id=2124661104]
+script = ExtResource("10_87e5c")
+metadata/_custom_type_script = "uid://dcqcn3kjj4vrg"
+
+[node name="FreezingState" type="Node" parent="StateMachine" unique_id=837738552]
+script = ExtResource("11_61geh")
+
+[node name="UpdateState" type="Node" parent="StateMachine" unique_id=1907636820]
+script = ExtResource("12_r1khi")
+
+[node name="VirusState" type="Node" parent="StateMachine" unique_id=818220796]
+script = ExtResource("13_jnuks")
+
+[node name="DeadState" type="Node" parent="StateMachine" unique_id=877256698]
+script = ExtResource("11_r1khi")

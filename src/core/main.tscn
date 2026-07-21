@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://cjxw7hq3dup4h"]
+
+[ext_resource type="PackedScene" uid="uid://b6n15vgv0n1m8" path="res://src/randy/randy.tscn" id="1_x62ka"]
+[ext_resource type="Texture2D" uid="uid://cak37c1ch1832" path="res://assets/cool_icon.png" id="2_w61mg"]
+[ext_resource type="Script" uid="uid://chuupumlwxhio" path="res://src/buttons/cool_button.gd" id="3_nxx65"]
+[ext_resource type="Texture2D" uid="uid://rckfm5tnp1o5" path="res://assets/defender_icon.png" id="3_q2b63"]
+[ext_resource type="Texture2D" uid="uid://c8d7bvpt8prk6" path="res://assets/update_icon.png" id="4_nxx65"]
+[ext_resource type="Script" uid="uid://dnc6r8wl8a6fb" path="res://src/buttons/defend_button.gd" id="5_2uitn"]
+[ext_resource type="Script" uid="uid://blvlwo4fs0a6v" path="res://src/buttons/update_button.gd" id="7_nlf45"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_sn2t0"]
+atlas = ExtResource("2_w61mg")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gh0ne"]
+atlas = ExtResource("2_w61mg")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fyndt"]
+atlas = ExtResource("3_q2b63")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5q4o7"]
+atlas = ExtResource("3_q2b63")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3cfgd"]
+atlas = ExtResource("3_q2b63")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kmhfv"]
+atlas = ExtResource("4_nxx65")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rlaii"]
+atlas = ExtResource("4_nxx65")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5mrjc"]
+atlas = ExtResource("4_nxx65")
+region = Rect2(16, 0, 16, 16)
+
+[node name="Root" type="Node" unique_id=973065761]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1353950775]
+
+[node name="Randy" parent="." unique_id=1213893164 instance=ExtResource("1_x62ka")]
+top_level = true
+z_index = 1
+position = Vector2(0, -36)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1283333423]
+layer = -1
+
+[node name="Background" type="ColorRect" parent="UI" unique_id=387504663]
+offset_right = 640.0
+offset_bottom = 480.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="UI" unique_id=133229641]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.99997
+offset_top = 165.00003
+offset_right = 32.00003
+offset_bottom = 181.00003
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+pivot_offset = Vector2(31.999998, 6.5999994)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 8
+
+[node name="CoolButton" type="TextureButton" parent="UI/HBoxContainer" unique_id=1056834549]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_sn2t0")
+texture_pressed = SubResource("AtlasTexture_sn2t0")
+texture_hover = SubResource("AtlasTexture_gh0ne")
+stretch_mode = 0
+script = ExtResource("3_nxx65")
+
+[node name="DefenderButton" type="TextureButton" parent="UI/HBoxContainer" unique_id=142184575]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_fyndt")
+texture_pressed = SubResource("AtlasTexture_5q4o7")
+texture_hover = SubResource("AtlasTexture_3cfgd")
+stretch_mode = 0
+script = ExtResource("5_2uitn")
+
+[node name="UpdateButton" type="TextureButton" parent="UI/HBoxContainer" unique_id=893003129]
+layout_mode = 2
+texture_normal = SubResource("AtlasTexture_kmhfv")
+texture_pressed = SubResource("AtlasTexture_rlaii")
+texture_hover = SubResource("AtlasTexture_5mrjc")
+stretch_mode = 0
+script = ExtResource("7_nlf45")
